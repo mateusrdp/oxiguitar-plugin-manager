@@ -319,7 +319,10 @@ mod tests {
         let manifest = format!(
             "{{\"interface\": \"{interface}\", \"id\": \"{id}\", \"name\": \"A\", \"version\": \"0.1.0\", \"description\": \"\", \"authors\": [], \"license\": \"MIT\"}}"
         );
-        crate::oxp::tests::archive(&[("manifest.json", manifest.as_bytes()), ("plugin.so", b"code")])
+        crate::oxp::tests::archive(&[
+            ("manifest.json", manifest.as_bytes()),
+            ("plugin.so", b"code"),
+        ])
     }
 
     fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
@@ -348,7 +351,11 @@ mod tests {
         let folder = dir.join("plugins");
         let file = dir.join("old.oxp");
         std::fs::write(&file, plugin("a.b", "1.16")).unwrap();
-        assert!(install_file(&file, &folder).unwrap_err().contains("no longer loads"));
+        assert!(
+            install_file(&file, &folder)
+                .unwrap_err()
+                .contains("no longer loads")
+        );
         assert!(!folder.join("old.oxp").exists());
         std::fs::write(&file, &ours).unwrap();
         assert!(install_file(&file, &folder).is_ok());
@@ -357,7 +364,10 @@ mod tests {
         // From a release's zip.
         let zip = zip_of(&[("b-0.1.0-linux-x86_64.oxp", &plugin("a.b", "1.16"))]);
         let why = unpack(&zip, "a.b", "0.1.0", "linux-x86_64").unwrap_err();
-        assert!(why.contains("can't be used") && why.contains("1.16"), "{why}");
+        assert!(
+            why.contains("can't be used") && why.contains("1.16"),
+            "{why}"
+        );
         let zip = zip_of(&[("b-0.1.0-linux-x86_64.oxp", &ours)]);
         let files = unpack(&zip, "a.b", "0.1.0", "linux-x86_64").unwrap();
         assert_eq!(files[0].0, "b.oxp");
