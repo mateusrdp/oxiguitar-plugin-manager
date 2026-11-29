@@ -31,6 +31,27 @@ pub fn manifest_of(data: &[u8]) -> Result<Manifest, String> {
     Manifest::parse(parts.manifest).map_err(|why| format!("its manifest is wrong ({why})"))
 }
 
+/// Whether OxiGuitar can load a plugin of `manifest`: one built for the
+/// major version of the plugin interface this plugin is built for, which
+/// is OxiGuitar's, since OxiGuitar loads no other (interface 2.0,
+/// mateusrdp/oxiguitar#346). An older minor version is fine; a newer one
+/// is OxiGuitar's to judge when it starts.
+pub fn fits(manifest: &Manifest) -> Result<(), String> {
+    let (major, minor) = oxiguitar_plugin::api::INTERFACE;
+    let theirs = manifest.interface.major;
+    match theirs.cmp(&major) {
+        std::cmp::Ordering::Equal => Ok(()),
+        std::cmp::Ordering::Less => Err(format!(
+            "it is built for plugin interface {}, which this OxiGuitar ({major}.{minor}) no longer loads: it needs a release built for {major}",
+            manifest.interface
+        )),
+        std::cmp::Ordering::Greater => Err(format!(
+            "it is built for plugin interface {}, newer than this OxiGuitar's ({major}.{minor}): update OxiGuitar",
+            manifest.interface
+        )),
+    }
+}
+
 /// Writes `data` at `to`, replacing what is there.
 pub fn replace(to: &Path, data: &[u8]) -> std::io::Result<()> {
     let part = with_suffix(to, PART);
@@ -100,6 +121,7 @@ pub fn install_file(from: &Path, folder: &Path) -> Result<(PathBuf, Manifest), S
         .ok_or_else(|| "a plugin file's name ends in .oxp".to_owned())?;
     let data = std::fs::read(from).map_err(|e| format!("it can't be read ({e})"))?;
     let manifest = manifest_of(&data)?;
+    fits(&manifest)?;
     let to = folder.join(name);
     if to == from {
         return Err("it is in your plugin folder already".into());
@@ -154,6 +176,7 @@ pub fn unpack(
     let mut archive = zip::ZipArchive::new(std::io::Cursor::new(zip))
         .map_err(|e| format!("the release's zip can't be read ({e})"))?;
     let mut out = Vec::new();
+    let mut unfit = None;
     for i in 0..archive.len() {
         let mut entry = archive
             .by_index(i)
@@ -172,9 +195,17 @@ pub fn unpack(
         entry
             .read_to_end(&mut data)
             .map_err(|e| format!("{name} in the release's zip can't be read ({e})"))?;
-        if manifest_of(&data).is_ok_and(|m| m.id == id) {
-            out.push((installed_name(&name, version, target), data));
+        if let Ok(m) = manifest_of(&data)
+            && m.id == id
+        {
+            match fits(&m) {
+                Ok(()) => out.push((installed_name(&name, version, target), data)),
+                Err(why) => unfit = Some(why),
+            }
         }
+    }
+    if let (true, Some(why)) = (out.is_empty(), unfit) {
+        return Err(format!("the release's file of {id} can't be used: {why}"));
     }
     if out.is_empty() {
         return Err(format!("the release's zip has no file of {id}"));
@@ -281,6 +312,65 @@ mod tests {
                 .unwrap_err()
                 .contains("doesn't list")
         );
+    }
+
+    /// A plugin file of `id` built for `interface`.
+    fn plugin(id: &str, interface: &str) -> Vec<u8> {
+        let manifest = format!(
+            "{{\"interface\": \"{interface}\", \"id\": \"{id}\", \"name\": \"A\", \"version\": \"0.1.0\", \"description\": \"\", \"authors\": [], \"license\": \"MIT\"}}"
+        );
+        crate::oxp::tests::archive(&[
+            ("manifest.json", manifest.as_bytes()),
+            ("plugin.so", b"code"),
+        ])
+    }
+
+    fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        for (name, data) in files {
+            zip.start_file(*name, zip::write::SimpleFileOptions::default())
+                .unwrap();
+            zip.write_all(data).unwrap();
+        }
+        zip.finish().unwrap().into_inner()
+    }
+
+    #[test]
+    fn only_a_plugin_of_oxiguitar_s_interface_is_installed() {
+        let (major, _) = oxiguitar_plugin::api::INTERFACE;
+        let ours = plugin("a.b", &format!("{major}.0"));
+        assert_eq!(manifest_of(&ours).unwrap().id, "a.b");
+        assert!(fits(&manifest_of(&ours).unwrap()).is_ok());
+        let old = manifest_of(&plugin("a.b", "1.16")).unwrap();
+        assert!(fits(&old).unwrap_err().contains("no longer loads"));
+        let new = manifest_of(&plugin("a.b", &format!("{}.0", major + 1))).unwrap();
+        assert!(fits(&new).unwrap_err().contains("update OxiGuitar"));
+
+        // From a file the user picks.
+        let dir = scratch("interface");
+        let folder = dir.join("plugins");
+        let file = dir.join("old.oxp");
+        std::fs::write(&file, plugin("a.b", "1.16")).unwrap();
+        assert!(
+            install_file(&file, &folder)
+                .unwrap_err()
+                .contains("no longer loads")
+        );
+        assert!(!folder.join("old.oxp").exists());
+        std::fs::write(&file, &ours).unwrap();
+        assert!(install_file(&file, &folder).is_ok());
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        // From a release's zip.
+        let zip = zip_of(&[("b-0.1.0-linux-x86_64.oxp", &plugin("a.b", "1.16"))]);
+        let why = unpack(&zip, "a.b", "0.1.0", "linux-x86_64").unwrap_err();
+        assert!(
+            why.contains("can't be used") && why.contains("1.16"),
+            "{why}"
+        );
+        let zip = zip_of(&[("b-0.1.0-linux-x86_64.oxp", &ours)]);
+        let files = unpack(&zip, "a.b", "0.1.0", "linux-x86_64").unwrap();
+        assert_eq!(files[0].0, "b.oxp");
     }
 
     #[test]
