@@ -1,5 +1,5 @@
 {
-  "interface": "1.16",
+  "interface": "2.0",
   "id": "oxiguitar.plugin-manager",
   "name": "Plugin Manager",
   "version": "0.2.0",
