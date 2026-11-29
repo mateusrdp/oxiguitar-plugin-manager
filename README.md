@@ -29,7 +29,7 @@ OxiGuitar reads its plugin folders when it starts, so changes are used the
 next time you start it.
 
 The window is a Slint file OxiGuitar shows with its own widgets and style
-(plugin interface 2.0, its file packed in the plugin's `.oxp`); the
+(plugin interface 3.0, its file packed in the plugin's `.oxp`); the
 plugin draws nothing itself.
 
 ## Manual

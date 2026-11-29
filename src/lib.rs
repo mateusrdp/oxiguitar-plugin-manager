@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! A plugin for OxiGuitar that manages the others (plugin interface 1.15;
-//! mateusrdp/oxiguitar#344). Plugins → Plugin Manager… opens its own window:
-//! every plugin file OxiGuitar found, every copy of a plugin included, with
-//! its name (after `!` when it can reach the network), version and path;
-//! Add… copies a plugin file into the user's folder, Update puts in the
-//! newest release, and the red X deletes a copy outside the system's
-//! folders, once confirmed.
+//! A plugin for OxiGuitar that manages the others (mateusrdp/oxiguitar#344).
+//! Plugins → Plugin Manager… opens its own window: every plugin file OxiGuitar
+//! found, every copy of a plugin included, with its name (after `!` when it
+//! can reach the network), version and path; Add… copies a plugin file into
+//! the user's folder, Update puts in the newest release, and the red X deletes
+//! a copy outside the system's folders, once confirmed.
 //!
 //! - `ui` is its UI: `ui/manager.slint`, which OxiGuitar compiles and shows
 //!   with its own Slint (#346); the plugin sets properties and hears
@@ -58,7 +57,7 @@ pub struct ManagerPlugin {
 struct ManageTool(Arc<ui::ManagerUi>);
 
 impl Tool for ManageTool {
-    fn run(&self) -> Result<String, Error> {
+    fn run(&self, _options: Option<&oxiguitar_plugin::serde_json::Value>) -> Result<String, Error> {
         Ok(self.0.open())
     }
 }

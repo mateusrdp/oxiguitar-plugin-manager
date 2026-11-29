@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! The Plugin Manager's UI (plugin interface 1.15; mateusrdp/oxiguitar#346):
-//! `ui/manager.slint`, which OxiGuitar compiles and shows with its own
-//! Slint, widgets and style. The plugin draws nothing and carries no widget
-//! code: it sets the views' properties and hears their callbacks.
+//! The Plugin Manager's UI (mateusrdp/oxiguitar#346): `ui/manager.slint`,
+//! which OxiGuitar compiles and shows with its own Slint, widgets and style.
+//! The plugin draws nothing and carries no widget code: it sets the views'
+//! properties and hears their callbacks.
 //!
 //! Two views, both windows of their own: `manager`, the list with Add…,
 //! Update, the red X and Close; and `confirm`, the question before the X
@@ -194,7 +194,7 @@ fn index(args: &[Value]) -> Option<usize> {
 pub struct Ui(pub Arc<ManagerUi>);
 
 /// The `.slint` file is `ui/manager.slint` in the plugin file, which the
-/// manifest names (interface 1.16): OxiGuitar compiles it from there.
+/// manifest names: OxiGuitar compiles it from there.
 impl oxiguitar_plugin::Ui for Ui {
     fn callback(&self, view: &str, callback: &str, args: Vec<Value>) -> Result<(), Error> {
         let ui = &self.0;
