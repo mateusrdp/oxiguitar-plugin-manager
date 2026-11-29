@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! What OxiGuitar found (`Host::plugin_files`, interface 1.15), as the
-//! window lists it: every plugin file, every copy of a plugin included,
-//! with what the user may do with it.
+//! What OxiGuitar found (`Host::plugin_files`), as the window lists it: every
+//! plugin file, every copy of a plugin included, with what the user may do
+//! with it.
 //!
 //! A copy in a system folder (where packages install) is shown but never
 //! deleted (#344): the package manager owns it. A copy beside the program

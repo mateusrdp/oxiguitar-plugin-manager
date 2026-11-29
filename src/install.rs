@@ -33,9 +33,8 @@ pub fn manifest_of(data: &[u8]) -> Result<Manifest, String> {
 
 /// Whether OxiGuitar can load a plugin of `manifest`: one built for the
 /// major version of the plugin interface this plugin is built for, which
-/// is OxiGuitar's, since OxiGuitar loads no other (interface 2.0,
-/// mateusrdp/oxiguitar#346). An older minor version is fine; a newer one
-/// is OxiGuitar's to judge when it starts.
+/// is OxiGuitar's, since OxiGuitar loads no other. An older minor version
+/// is fine; a newer one is OxiGuitar's to judge when it starts.
 pub fn fits(manifest: &Manifest) -> Result<(), String> {
     let (major, minor) = oxiguitar_plugin::api::INTERFACE;
     let theirs = manifest.interface.major;
