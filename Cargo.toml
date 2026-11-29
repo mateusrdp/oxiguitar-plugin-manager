@@ -20,7 +20,8 @@ crate-type = ["lib"]
 oxp = []
 
 [dependencies]
-# The SDK, from OxiGuitar's repository at v0.24.0 (plugin interface 2.0).
+# The SDK, from OxiGuitar's repository at a commit of mateusrdp/oxiguitar#358
+# (plugin interface 3.0) until OxiGuitar 0.25.0 tags it.
 # Nothing of OxiGuitar's is on crates.io.
 oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
 # Asking GitHub for each plugin's releases and downloading one (MIT OR
