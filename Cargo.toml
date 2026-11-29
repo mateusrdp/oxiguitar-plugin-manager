@@ -20,10 +20,10 @@ crate-type = ["lib"]
 oxp = []
 
 [dependencies]
-# The SDK, from OxiGuitar's repository at a commit of mateusrdp/oxiguitar#358
-# (plugin interface 3.0) until OxiGuitar 0.25.0 tags it.
+# The SDK, from OxiGuitar's repository at v0.25.0 (plugin interface 3.0,
+# mateusrdp/oxiguitar#358).
 # Nothing of OxiGuitar's is on crates.io.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
 # Asking GitHub for each plugin's releases and downloading one (MIT OR
 # Apache-2.0), as oxiguitar-ai does: pure Rust but for TLS's cryptography,
 # rustls with ring (the mature provider), and Mozilla's root certificates
@@ -46,8 +46,8 @@ rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
 [dev-dependencies]
 # The contract suite (tests/contract.rs) runs the built .oxp file through
 # OxiGuitar's own plugin host.
-oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
-oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
 
 # Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
 # the two attributes it generates, and nowhere else.

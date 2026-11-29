@@ -6,7 +6,7 @@ All notable changes to the Plugin Manager. The format follows [Keep a Changelog]
 
 ### Changed
 
-- **Plugin interface 3.0** (mateusrdp/oxiguitar#358): the manifest asks for `"3.0"` and the SDK is at the commit of that pull request until OxiGuitar 0.25.0 tags it. Interface 3.0 keeps one version of every message and nothing for older plugins. Its tool takes the options `Tool::run` now gets (it has none). It needs OxiGuitar 0.25 or later, which no longer loads plugins built for interface 2.
+- **Plugin interface 3.0** (mateusrdp/oxiguitar#358): the manifest asks for `"3.0"` and the SDK is at its tag, `v0.25.0`. Interface 3.0 keeps one version of every message and nothing for older plugins. Its tool takes the options `Tool::run` now gets (it has none). It needs OxiGuitar 0.25 or later, which no longer loads plugins built for interface 2.
 
 ## [0.3.0] - 2026-11-29
 
