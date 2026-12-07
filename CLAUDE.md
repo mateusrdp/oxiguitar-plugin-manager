@@ -13,7 +13,7 @@ decisions; this file only repeats the standing rules.
 - Never commit the corpus (tabs.tar.gz, scores.tar.gz) or publish renders of it.
 - No telemetry, no uploads, no downloads by the app.
 - No emojis anywhere, including PR attribution lines.
-- No signatures or credit anywhere on GitHub: **never** write "Generated with Claude", "Generated with Claude Code" or any variant in a comment, an issue, a PR body or a review. The author line already says it. Commits carry only .
+- Commits carry only .
 - Keep README.md up to date with screenshots and example sounds.
 - I merge PRs and create v* tags. Whenever I need to do something on git, give me step-by-step instructions with the exact commands.
 - Stack PRs to save CI runs.
@@ -21,7 +21,7 @@ decisions; this file only repeats the standing rules.
 - Send test-build links, with their expiry dates, for each PR.
 - Locally you only have rustc 1.97: lower rust-version to 1.97 for nested plugin builds, always restore 1.99, and delete target/lib after build-plugins.sh.
 - When checking a local test run, look at the exit code and every FAILED line.
-- Never rewrite a pushed branch without asking me; never rebase a commit of mine into a branch (the DCO check fails on it).
+- Never rewrite a pushed branch without asking me; never rebase a commit of mine into a branch.
 - Update claude/START-HERE.md at the end of the session.
 
 ## This repository
