@@ -23,7 +23,7 @@ oxp = []
 # The SDK, from OxiGuitar's repository at v0.25.0 (plugin interface 3.0,
 # mateusrdp/oxiguitar#358).
 # Nothing of OxiGuitar's is on crates.io.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.27.1" }
 # Asking GitHub for each plugin's releases and downloading one (MIT OR
 # Apache-2.0), as oxiguitar-ai does: pure Rust but for TLS's cryptography,
 # rustls with ring (the mature provider), and Mozilla's root certificates
