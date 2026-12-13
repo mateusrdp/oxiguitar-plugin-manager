@@ -7,6 +7,7 @@ All notable changes to the Plugin Manager. The format follows [Keep a Changelog]
 ### Security
 
 - **serde_json 1.0.157** (RUSTSEC-2026-0649, RUSTSEC-2026-0650): a JSON value from untrusted input could overflow the stack, and a `RawValue` read from a map skipped validation.
+- **serde 1.0.230**: the version we used (serde 1.0.229, with serde_core and serde_derive) was yanked from crates.io.
 
 ## [0.4.0] - 2026-11-29
 

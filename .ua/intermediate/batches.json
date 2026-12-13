@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "algorithm": "louvain",
-  "totalFiles": 40,
+  "totalFiles": 39,
   "totalBatches": 4,
   "exportsByPath": {
     "scripts/test-all.py": [
@@ -59,6 +59,7 @@
     ],
     "src/install.rs": [
       "manifest_of",
+      "fits",
       "replace",
       "delete",
       "clean",
@@ -128,7 +129,7 @@
         {
           "path": ".github/workflows/ci.yml",
           "language": "yaml",
-          "sizeLines": 188,
+          "sizeLines": 174,
           "fileCategory": "infra"
         },
         {
@@ -164,7 +165,7 @@
         {
           "path": "CHANGELOG.md",
           "language": "markdown",
-          "sizeLines": 19,
+          "sizeLines": 39,
           "fileCategory": "docs"
         },
         {
@@ -176,7 +177,7 @@
         {
           "path": "CONTRIBUTING.md",
           "language": "markdown",
-          "sizeLines": 42,
+          "sizeLines": 20,
           "fileCategory": "docs"
         },
         {
@@ -260,7 +261,7 @@
         {
           "path": "docs/manual/src/features.md",
           "language": "markdown",
-          "sizeLines": 16,
+          "sizeLines": 17,
           "fileCategory": "docs"
         },
         {
@@ -319,7 +320,7 @@
         {
           "path": ".github/pull_request_template.md",
           "language": "markdown",
-          "sizeLines": 15,
+          "sizeLines": 14,
           "fileCategory": "docs"
         },
         {
@@ -332,12 +333,6 @@
           "path": "scripts/apt-install.sh",
           "language": "shell",
           "sizeLines": 140,
-          "fileCategory": "script"
-        },
-        {
-          "path": "scripts/check-dco.sh",
-          "language": "shell",
-          "sizeLines": 70,
           "fileCategory": "script"
         },
         {
@@ -355,13 +350,13 @@
         {
           "path": "src/install.rs",
           "language": "rust",
-          "sizeLines": 303,
+          "sizeLines": 392,
           "fileCategory": "code"
         },
         {
           "path": "src/lib.rs",
           "language": "rust",
-          "sizeLines": 85,
+          "sizeLines": 84,
           "fileCategory": "code"
         },
         {
@@ -418,7 +413,6 @@
         ".github/pull_request_template.md": [],
         "docs/manual/book.toml": [],
         "scripts/apt-install.sh": [],
-        "scripts/check-dco.sh": [],
         "scripts/test-all.py": [],
         "src/files.rs": [],
         "src/install.rs": [],

@@ -1,6 +1,6 @@
 {
   "scriptCompleted": true,
-  "contentDigest": "4ad7b10cf50a3d0142270f1c959a0b2abcabfec10e9e1d885a65e10de92603ff",
+  "contentDigest": "8bb9a5cd3a6e784c45652c5653d55f94ef9ec1b3bf23ecd74fca19a86663f268",
   "files": [
     {
       "path": ".github/dependabot.yml",
@@ -11,13 +11,13 @@
     {
       "path": ".github/pull_request_template.md",
       "language": "markdown",
-      "sizeLines": 15,
+      "sizeLines": 14,
       "fileCategory": "docs"
     },
     {
       "path": ".github/workflows/ci.yml",
       "language": "yaml",
-      "sizeLines": 188,
+      "sizeLines": 174,
       "fileCategory": "infra"
     },
     {
@@ -41,7 +41,7 @@
     {
       "path": "CHANGELOG.md",
       "language": "markdown",
-      "sizeLines": 19,
+      "sizeLines": 39,
       "fileCategory": "docs"
     },
     {
@@ -53,7 +53,7 @@
     {
       "path": "CONTRIBUTING.md",
       "language": "markdown",
-      "sizeLines": 42,
+      "sizeLines": 20,
       "fileCategory": "docs"
     },
     {
@@ -113,7 +113,7 @@
     {
       "path": "docs/manual/src/features.md",
       "language": "markdown",
-      "sizeLines": 16,
+      "sizeLines": 17,
       "fileCategory": "docs"
     },
     {
@@ -165,12 +165,6 @@
       "fileCategory": "script"
     },
     {
-      "path": "scripts/check-dco.sh",
-      "language": "shell",
-      "sizeLines": 70,
-      "fileCategory": "script"
-    },
-    {
       "path": "scripts/test-all.py",
       "language": "python",
       "sizeLines": 1393,
@@ -185,13 +179,13 @@
     {
       "path": "src/install.rs",
       "language": "rust",
-      "sizeLines": 303,
+      "sizeLines": 392,
       "fileCategory": "code"
     },
     {
       "path": "src/lib.rs",
       "language": "rust",
-      "sizeLines": 85,
+      "sizeLines": 84,
       "fileCategory": "code"
     },
     {
@@ -243,24 +237,24 @@
       "fileCategory": "code"
     }
   ],
-  "totalFiles": 40,
+  "totalFiles": 39,
   "filteredByIgnore": 0,
   "estimatedComplexity": "moderate",
   "failures": [],
   "stats": {
-    "filesScanned": 40,
+    "filesScanned": 39,
     "byCategory": {
       "config": 8,
       "docs": 14,
       "infra": 4,
-      "script": 3,
+      "script": 2,
       "code": 11
     },
     "byLanguage": {
       "yaml": 5,
       "markdown": 14,
       "toml": 5,
-      "shell": 3,
+      "shell": 2,
       "json": 2,
       "python": 1,
       "rust": 9,
