@@ -810,7 +810,20 @@ dependencies = [
  "libc",
  "libloading",
  "object",
- "oxiguitar-plugin-api",
+ "oxiguitar-plugin-api 3.0.0",
+ "serde_json",
+ "tar",
+]
+
+[[package]]
+name = "oxiguitar-host"
+version = "0.27.1"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.27.1#d76348008ff93e3476e02e052856787c507c6b62"
+dependencies = [
+ "libc",
+ "libloading",
+ "object",
+ "oxiguitar-plugin-api 3.2.0",
  "serde_json",
  "tar",
 ]
@@ -820,7 +833,7 @@ name = "oxiguitar-plugin"
 version = "3.0.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.25.0#653b26055607286ccf4556fc081cb230187c85d2"
 dependencies = [
- "oxiguitar-plugin-api",
+ "oxiguitar-plugin-api 3.0.0",
  "serde_json",
 ]
 
@@ -836,11 +849,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxiguitar-plugin-api"
+version = "3.2.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.27.1#d76348008ff93e3476e02e052856787c507c6b62"
+dependencies = [
+ "miniz_oxide",
+ "postcard",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "oxiguitar-plugin-manager"
 version = "0.4.0"
 dependencies = [
  "object",
- "oxiguitar-host",
+ "oxiguitar-host 0.25.0",
  "oxiguitar-plugin",
  "oxiguitar-plugin-test",
  "rfd",
@@ -853,12 +877,12 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-plugin-test"
-version = "3.0.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.25.0#653b26055607286ccf4556fc081cb230187c85d2"
+version = "3.2.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.27.1#d76348008ff93e3476e02e052856787c507c6b62"
 dependencies = [
  "i-slint-compiler",
  "libc",
- "oxiguitar-host",
+ "oxiguitar-host 0.27.1",
  "serde_json",
 ]
 

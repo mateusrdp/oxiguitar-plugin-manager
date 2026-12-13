@@ -46,7 +46,7 @@ rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
 [dev-dependencies]
 # The contract suite (tests/contract.rs) runs the built .oxp file through
 # OxiGuitar's own plugin host.
-oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.27.1" }
 oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
 
 # Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
