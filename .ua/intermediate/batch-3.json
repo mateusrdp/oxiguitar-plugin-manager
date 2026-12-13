@@ -1,137 +1,329 @@
 {
   "nodes": [
     {
-      "id": "file:docs/manual/src/README.md",
-      "type": "file",
+      "id": "document:docs/manual/src/README.md",
+      "type": "document",
       "name": "README.md",
-      "summary": "Manual front matter: title Plugin Manager, description Manages other OxiGuitar plugins (add, update, delete).",
-      "tags": ["manual", "frontmatter", "documentation"],
-      "complexity": 1,
-      "filePath": "docs/manual/src/README.md"
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's first page: what the Plugin Manager is, where OxiGuitar looks for plugins and which copy it uses, and that it goes to github.com each time it opens, sending nothing about you or your files.",
+      "tags": [
+        "documentation",
+        "manual",
+        "overview"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/SUMMARY.md",
-      "type": "file",
+      "id": "document:docs/manual/src/SUMMARY.md",
+      "type": "document",
       "name": "SUMMARY.md",
-      "summary": "mdBook table of contents: Plugin Manager (README), How It Works, Requirements, Features, Installation, Use Cases, Testing, Credits.",
-      "tags": ["manual", "toc", "mdbook"],
-      "complexity": 1,
-      "filePath": "docs/manual/src/SUMMARY.md"
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The manual's table of contents: the Plugin Manager's page and its seven chapters (how to use it, architecture, requirements, installing, features, testing, credits).",
+      "tags": [
+        "documentation",
+        "manual",
+        "table-of-contents",
+        "mdbook"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/credits.md",
-      "type": "file",
+      "id": "document:docs/manual/src/credits.md",
+      "type": "document",
       "name": "credits.md",
-      "summary": "Credits: OxiGuitar project, Slint UI toolkit, semver for version comparison, ureq for HTTP, zip/tar for archive handling.",
-      "tags": ["manual", "credits", "acknowledgments"],
-      "complexity": 1,
-      "filePath": "docs/manual/src/credits.md"
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "Credits: the code this plugin is built on (OxiGuitar's plugin SDK, ureq, rustls, ring, webpki-roots, object, tar, zip, sha2, semver, rfd, Slint) with what each does here and its licence, and the tools.",
+      "tags": [
+        "documentation",
+        "manual",
+        "credits",
+        "licences"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/features.md",
-      "type": "file",
+      "id": "document:docs/manual/src/features.md",
+      "type": "document",
       "name": "features.md",
-      "summary": "Features table: listing plugin files with name/version/path, network detection (! prefix), Add plugin files, Update from GitHub releases, Delete copies, System folder protection, Version comparison with semver.",
-      "tags": ["manual", "features", "documentation"],
-      "complexity": 2,
-      "filePath": "docs/manual/src/features.md"
+      "filePath": "docs/manual/src/features.md",
+      "summary": "Every feature and the tests that check it, one row each (the window, listing, system copies, reading plugin files, the network mark, releases, updating, installing, the interface check, safe writes, a working plugin file); test-all.py fails when a row names no test or a test doesn't exist.",
+      "tags": [
+        "documentation",
+        "manual",
+        "features",
+        "testing"
+      ],
+      "complexity": "moderate"
     },
     {
-      "id": "file:docs/manual/src/how-it-works.md",
-      "type": "file",
+      "id": "document:docs/manual/src/how-it-works.md",
+      "type": "document",
       "name": "how-it-works.md",
-      "summary": "Architecture overview: Plugin Manager as an OxiGuitar plugin using interface 1.15. Components: manager (state machine), files (entry display), network (import analysis), releases (GitHub API), install (file operations), ui (Slint views). Thread model: UI on OxiGuitar's thread, network/file work on plugin's threads.",
-      "tags": ["manual", "architecture", "design"],
-      "complexity": 3,
-      "filePath": "docs/manual/src/how-it-works.md"
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "Architecture and strategy: the menu entry and the two Slint views, what OxiGuitar tells the plugin, the network mark read from the library's import table, GitHub releases with ETags, and how updates are written and old copies removed.",
+      "tags": [
+        "documentation",
+        "manual",
+        "architecture"
+      ],
+      "complexity": "moderate"
     },
     {
-      "id": "file:docs/manual/src/install.md",
-      "type": "file",
+      "id": "document:docs/manual/src/install.md",
+      "type": "document",
       "name": "install.md",
-      "summary": "Installation guide: building from source (cargo build --release), installing .oxp files, plugin folder configuration.",
-      "tags": ["manual", "installation", "getting-started"],
-      "complexity": 2,
-      "filePath": "docs/manual/src/install.md"
+      "filePath": "docs/manual/src/install.md",
+      "summary": "Installing: a release's zip per system with its SHA256SUMS, or copying plugin-manager.oxp into your plugins folder (the path per system), the macOS quarantine note, and that the plugin can update itself afterwards.",
+      "tags": [
+        "documentation",
+        "manual",
+        "installation"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/requirements.md",
-      "type": "file",
+      "id": "document:docs/manual/src/requirements.md",
+      "type": "document",
       "name": "requirements.md",
-      "summary": "System requirements: OxiGuitar with plugin interface 1.15+, Rust toolchain for building, network access for update checking (github.com), platform support (Linux, Windows, macOS).",
-      "tags": ["manual", "requirements", "system-requirements"],
-      "complexity": 1,
-      "filePath": "docs/manual/src/requirements.md"
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "Requirements (OxiGuitar 0.25 or later, plugin interface 3.0; a connection to github.com for releases) and assumptions (a homepage is its GitHub repository, releases are zips per system with SHA256SUMS, the tag is the version).",
+      "tags": [
+        "documentation",
+        "manual",
+        "requirements"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/testing.md",
-      "type": "file",
+      "id": "document:docs/manual/src/testing.md",
+      "type": "document",
       "name": "testing.md",
-      "summary": "Testing documentation: test-all.py runner, suite.json test definitions, corpus testing, contract tests, feature coverage verification, CI integration.",
-      "tags": ["manual", "testing", "ci"],
-      "complexity": 2,
-      "filePath": "docs/manual/src/testing.md"
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "Testing: one command (python3 scripts/test-all.py) runs every Rust test, the plugin against the newest OxiGuitar release and the Features-page check; what it needs, what it skips on other systems, and how to report a failure.",
+      "tags": [
+        "documentation",
+        "manual",
+        "testing"
+      ],
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/use-cases.md",
-      "type": "file",
+      "id": "document:docs/manual/src/use-cases.md",
+      "type": "document",
       "name": "use-cases.md",
-      "summary": "Use cases: adding third-party plugins, updating plugins to newest releases, removing outdated copies, managing plugins across system/user/program folders, understanding network capability of plugins.",
-      "tags": ["manual", "use-cases", "user-guide"],
-      "complexity": 2,
-      "filePath": "docs/manual/src/use-cases.md"
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use it: reading the list, updating a plugin (where the file goes and what stays), adding a downloaded file and deleting a copy; and what it can't do without network or a writable folder.",
+      "tags": [
+        "documentation",
+        "manual",
+        "usage"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/README.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/how-it-works.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/requirements.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/install.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/use-cases.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/testing.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/credits.md",
-      "type": "references"
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/how-it-works.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "references"
+      "source": "document:docs/manual/src/features.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     },
     {
-      "source": "file:docs/manual/src/install.md",
-      "target": "file:docs/manual/src/requirements.md",
-      "type": "references"
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/files.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/install.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/manager.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/network.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/oxp.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/releases.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/ui.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:tests/contract.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:ui/manager.slint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/files.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/install.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/manager.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/network.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/oxp.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/releases.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/ui.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/requirements.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/use-cases.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
     }
   ]
 }
