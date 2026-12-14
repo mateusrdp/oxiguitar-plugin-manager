@@ -1,16 +1,16 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "62fe4e92907700441745de3664c51910048f0f3f",
-  "generatedAt": "2026-12-12T22:41:50.277Z",
+  "gitCommitHash": "06f0f3221b9fdfb6ccc035048f0bcd4f256827db",
+  "generatedAt": "2026-12-14T13:13:29.483Z",
   "files": {
     ".github/dependabot.yml": {
       "filePath": ".github/dependabot.yml",
-      "contentHash": "47f4201b87b23ae42a132371553f5b05451f4cb2efc96b7b68707c6a8c566c0e",
+      "contentHash": "b0ddef8a72c67cb34f232072cfcc4add23a82cc793edf2e71d5820bc98bc809b",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 17,
+      "totalLines": 24,
       "hasStructuralAnalysis": false
     },
     ".github/pull_request_template.md": {
@@ -65,12 +65,12 @@
     },
     "CHANGELOG.md": {
       "filePath": "CHANGELOG.md",
-      "contentHash": "46471f99683e7850ce44a2e16c231fcf778d62f0bfd73f467e6d65678044c6fe",
+      "contentHash": "7e35c45c12cf1a43dfb994a9783429f9e035ef2014ea66c9dddcc1604e244e77",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 40,
+      "totalLines": 45,
       "hasStructuralAnalysis": false
     },
     "CLAUDE.md": {
@@ -95,7 +95,7 @@
     },
     "Cargo.toml": {
       "filePath": "Cargo.toml",
-      "contentHash": "7c46d854d7055b12efe8e9f42f707363234387aa0921252697236ead4e6c3556",
+      "contentHash": "a412914b183f364d475150ad29217e1c99b0557863b01118552154af098a5013",
       "functions": [],
       "classes": [],
       "imports": [],

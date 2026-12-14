@@ -1,11 +1,10 @@
 {
-  "scriptCompleted": true,
-  "contentDigest": "8bb9a5cd3a6e784c45652c5653d55f94ef9ec1b3bf23ecd74fca19a86663f268",
+  "contentDigest": "36a2d06876094553e0d0b1afdbe558203dc97db672e55121521055abff9405f0",
   "files": [
     {
       "path": ".github/dependabot.yml",
       "language": "yaml",
-      "sizeLines": 16,
+      "sizeLines": 23,
       "fileCategory": "config"
     },
     {
@@ -41,7 +40,7 @@
     {
       "path": "CHANGELOG.md",
       "language": "markdown",
-      "sizeLines": 39,
+      "sizeLines": 44,
       "fileCategory": "docs"
     },
     {
@@ -241,24 +240,62 @@
   "filteredByIgnore": 0,
   "estimatedComplexity": "moderate",
   "failures": [],
-  "stats": {
-    "filesScanned": 39,
-    "byCategory": {
-      "config": 8,
-      "docs": 14,
-      "infra": 4,
-      "script": 2,
-      "code": 11
-    },
-    "byLanguage": {
-      "yaml": 5,
-      "markdown": 14,
-      "toml": 5,
-      "shell": 2,
-      "json": 2,
-      "python": 1,
-      "rust": 9,
-      "slint": 1
-    }
-  }
+  "importMap": {
+    ".github/dependabot.yml": [],
+    ".github/pull_request_template.md": [],
+    ".github/workflows/ci.yml": [],
+    ".github/workflows/docs.yml": [],
+    ".github/workflows/publish.yml": [],
+    ".github/workflows/release.yml": [],
+    "CHANGELOG.md": [],
+    "CLAUDE.md": [],
+    "CONTRIBUTING.md": [],
+    "Cargo.toml": [],
+    "README.md": [],
+    "build-oxp.sh": [],
+    "clippy.toml": [],
+    "deny.toml": [],
+    "docs/manual/book.toml": [],
+    "docs/manual/src/README.md": [],
+    "docs/manual/src/SUMMARY.md": [],
+    "docs/manual/src/credits.md": [],
+    "docs/manual/src/features.md": [],
+    "docs/manual/src/how-it-works.md": [],
+    "docs/manual/src/install.md": [],
+    "docs/manual/src/requirements.md": [],
+    "docs/manual/src/testing.md": [],
+    "docs/manual/src/use-cases.md": [],
+    "manifest.json": [],
+    "rustfmt.toml": [],
+    "scripts/apt-install.sh": [],
+    "scripts/test-all.py": [],
+    "src/files.rs": [],
+    "src/install.rs": [],
+    "src/lib.rs": [
+      "src/files.rs",
+      "src/install.rs",
+      "src/manager.rs",
+      "src/network.rs",
+      "src/oxp.rs",
+      "src/releases.rs",
+      "src/ui.rs"
+    ],
+    "src/manager.rs": [
+      "src/files.rs",
+      "src/releases.rs"
+    ],
+    "src/network.rs": [],
+    "src/oxp.rs": [],
+    "src/releases.rs": [],
+    "src/ui.rs": [
+      "src/manager.rs"
+    ],
+    "tests/contract.rs": [],
+    "tests/suite.json": [],
+    "ui/manager.slint": []
+  },
+  "name": "oxiguitar-plugin-manager",
+  "description": "No description available",
+  "languages": [],
+  "frameworks": []
 }
