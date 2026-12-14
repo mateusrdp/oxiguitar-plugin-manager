@@ -4,6 +4,10 @@ All notable changes to the Plugin Manager. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Changed
+
+- **The SDK is at OxiGuitar's tag `v0.29.3`**, every crate of it on the same tag. Dependabot no longer proposes these crates: it moved them one at a time, which can't build.
+
 ### Security
 
 - **serde_json 1.0.157** (RUSTSEC-2026-0649, RUSTSEC-2026-0650): a JSON value from untrusted input could overflow the stack, and a `RawValue` read from a map skipped validation.
