@@ -830,10 +830,10 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-plugin"
-version = "3.0.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.25.0#653b26055607286ccf4556fc081cb230187c85d2"
+version = "3.3.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.2#2bd9d6f74b3ef42d660cd86d888c51c7db8918ec"
 dependencies = [
- "oxiguitar-plugin-api 3.0.0",
+ "oxiguitar-plugin-api 3.3.0",
  "serde_json",
 ]
 
@@ -852,6 +852,17 @@ dependencies = [
 name = "oxiguitar-plugin-api"
 version = "3.2.0"
 source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.27.1#d76348008ff93e3476e02e052856787c507c6b62"
+dependencies = [
+ "miniz_oxide",
+ "postcard",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "oxiguitar-plugin-api"
+version = "3.3.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.2#2bd9d6f74b3ef42d660cd86d888c51c7db8918ec"
 dependencies = [
  "miniz_oxide",
  "postcard",
