@@ -57,21 +57,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "config:Cargo.toml",
-      "type": "config",
-      "name": "Cargo.toml",
-      "filePath": "Cargo.toml",
-      "summary": "The crate manifest: oxiguitar-plugin-manager 0.4.0, edition 2024, rust-version 1.99, publish = false; the SDK and test kit as git dependencies on tag v0.25.0 (plugin interface 3.0), ureq/rustls for GitHub releases, semver, zip, sha2, tar, object and rfd; lints denying unsafe, and a thin-LTO stripped release profile.",
-      "tags": [
-        "cargo",
-        "dependencies",
-        "sdk",
-        "lint",
-        "release-profile"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "config:clippy.toml",
       "type": "config",
       "name": "clippy.toml",
@@ -121,20 +106,6 @@
       "tags": [
         "rustfmt",
         "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "CHANGELOG.md",
-      "summary": "The Keep a Changelog history of the plugin, 0.1.0 to 0.4.0: the first window version, archive plugin files (#347), updates written where OxiGuitar looks, and the move to plugin interface 2.0 then 3.0 (SDK v0.24.0, v0.25.0).",
-      "tags": [
-        "changelog",
-        "releases",
-        "history",
-        "plugin-interface"
       ],
       "complexity": "simple"
     },
@@ -581,20 +552,6 @@
         "ui",
         "plugin-interface",
         "slint"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:.github/dependabot.yml",
-      "type": "config",
-      "name": "dependabot.yml",
-      "filePath": ".github/dependabot.yml",
-      "summary": "Dependabot configuration: weekly cargo and github-actions update PRs into develop, five open per ecosystem; scripts/check-dco.sh skips Dependabot's commits.",
-      "tags": [
-        "dependabot",
-        "updates",
-        "ci",
-        "github-actions"
       ],
       "complexity": "simple"
     },
@@ -1981,6 +1938,49 @@
         "slint"
       ],
       "complexity": "moderate"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "Cargo.toml",
+      "summary": "The crate manifest: oxiguitar-plugin-manager 0.4.0, edition 2024, rust-version 1.99, publish = false; the SDK and test kit as git dependencies on tag v0.29.3, ureq/rustls for GitHub releases, semver, zip, sha2, tar, object and rfd; lints denying unsafe, and a thin-LTO stripped release profile.",
+      "tags": [
+        "cargo",
+        "dependencies",
+        "sdk",
+        "lint",
+        "release-profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "The Keep a Changelog history of the plugin, 0.1.0 to 0.4.0: the first window version, archive plugin files (#347), updates written where OxiGuitar looks, and the move to plugin interface 2.0 then 3.0 (SDK v0.24.0, v0.25.0). [Unreleased]: the SDK at v0.29.3 as one, Dependabot left off the OxiGuitar crates, and the serde_json and serde-yank security fixes.",
+      "tags": [
+        "changelog",
+        "releases",
+        "history",
+        "plugin-interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "type": "config",
+      "name": "dependabot.yml",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot configuration: weekly cargo and github-actions update PRs into develop, five open per ecosystem, and the oxiguitar-* crates ignored — they come from OxiGuitar's repository by hand-moved tags that Dependabot cannot resolve; scripts/check-dco.sh skips Dependabot's commits.",
+      "tags": [
+        "dependabot",
+        "updates",
+        "ci",
+        "github-actions"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -2020,22 +2020,8 @@
       "weight": 0.6
     },
     {
-      "source": "config:Cargo.toml",
-      "target": "file:src/lib.rs",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "config:clippy.toml",
       "target": "file:src/lib.rs",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:deny.toml",
-      "target": "config:Cargo.toml",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
@@ -2062,39 +2048,25 @@
       "weight": 0.6
     },
     {
-      "source": "document:CHANGELOG.md",
-      "target": "file:build-oxp.sh",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "document:CLAUDE.md",
-      "target": "config:Cargo.toml",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
       "source": "document:CLAUDE.md",
       "target": "document:README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "pipeline:.github/workflows/ci.yml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:README.md",
       "target": "document:CONTRIBUTING.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:README.md",
@@ -2108,70 +2080,70 @@
       "target": "function:build-oxp.sh:pack",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/credits.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/install.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/requirements.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
@@ -2290,14 +2262,14 @@
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
@@ -2311,14 +2283,7 @@
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "config:.github/dependabot.yml",
-      "target": "config:Cargo.toml",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
+      "weight": 1
     },
     {
       "source": "config:docs/manual/book.toml",
@@ -2335,207 +2300,200 @@
       "weight": 0.6
     },
     {
-      "source": "document:.github/pull_request_template.md",
-      "target": "document:CHANGELOG.md",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:rotate_mirrors",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:watched_apt",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Cargo",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Out",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:build_plugin_files",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cache_dir",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cargo_with_progress",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:check_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:corpus_through_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:describe_corpus",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:env_info",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:fetch_readers",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:info_text",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:latest_core_tag",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:main",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:pack_plugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:parse_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:plugin_names",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:prepare_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_capture",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_contract",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_setup",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_stage",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:stream",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:tail",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:this_os",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:write_summary",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
       "target": "class:src/files.rs:Entry",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2549,7 +2507,7 @@
       "target": "function:src/files.rs:Entry::of",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2563,7 +2521,7 @@
       "target": "function:src/files.rs:Entry::state_text",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2577,7 +2535,7 @@
       "target": "function:src/files.rs:folder_writable",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2591,7 +2549,7 @@
       "target": "function:src/files.rs:may_delete",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2605,7 +2563,7 @@
       "target": "function:src/files.rs:newest_installed",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/files.rs",
@@ -2619,7 +2577,7 @@
       "target": "function:src/install.rs:check_sum",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2633,7 +2591,7 @@
       "target": "function:src/install.rs:clean",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2647,7 +2605,7 @@
       "target": "function:src/install.rs:delete",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2661,7 +2619,7 @@
       "target": "function:src/install.rs:fits",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2675,7 +2633,7 @@
       "target": "function:src/install.rs:install_file",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2689,7 +2647,7 @@
       "target": "function:src/install.rs:installed_name",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2703,7 +2661,7 @@
       "target": "function:src/install.rs:manifest_of",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2717,7 +2675,7 @@
       "target": "function:src/install.rs:replace",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2731,7 +2689,7 @@
       "target": "function:src/install.rs:unpack",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/install.rs",
@@ -2745,7 +2703,7 @@
       "target": "class:src/lib.rs:ManagerPlugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2753,55 +2711,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/files.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/install.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/manager.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/network.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/oxp.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/releases.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/ui.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
@@ -2815,14 +2724,14 @@
       "target": "function:src/lib.rs:start",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
       "target": "class:src/manager.rs:Copy",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2836,7 +2745,7 @@
       "target": "class:src/manager.rs:LineData",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2850,7 +2759,7 @@
       "target": "class:src/manager.rs:Shared",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2864,7 +2773,7 @@
       "target": "class:src/manager.rs:State",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2872,41 +2781,13 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/manager.rs",
-      "target": "file:src/files.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/manager.rs",
-      "target": "file:src/install.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/manager.rs",
-      "target": "file:src/network.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/manager.rs",
-      "target": "file:src/releases.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/manager.rs",
       "target": "function:src/manager.rs:Shared::add",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2920,7 +2801,7 @@
       "target": "function:src/manager.rs:Shared::ask",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2934,7 +2815,7 @@
       "target": "function:src/manager.rs:Shared::delete",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2948,7 +2829,7 @@
       "target": "function:src/manager.rs:Shared::look_at_files",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2962,7 +2843,7 @@
       "target": "function:src/manager.rs:Shared::open",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2976,7 +2857,7 @@
       "target": "function:src/manager.rs:Shared::start_update",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -2990,7 +2871,7 @@
       "target": "function:src/manager.rs:Shared::update",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -3004,7 +2885,7 @@
       "target": "function:src/manager.rs:State::lines",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -3018,14 +2899,14 @@
       "target": "function:src/manager.rs:State::put",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
       "target": "function:src/manager.rs:grouped",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -3039,7 +2920,7 @@
       "target": "function:src/manager.rs:update_folder",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/manager.rs",
@@ -3053,7 +2934,7 @@
       "target": "function:src/network.rs:file_uses_network",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/network.rs",
@@ -3067,7 +2948,7 @@
       "target": "function:src/network.rs:is_network_import",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/network.rs",
@@ -3081,7 +2962,7 @@
       "target": "class:src/oxp.rs:Parts",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/oxp.rs",
@@ -3095,7 +2976,7 @@
       "target": "function:src/oxp.rs:parts",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/oxp.rs",
@@ -3109,7 +2990,7 @@
       "target": "class:src/releases.rs:Checker",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3123,7 +3004,7 @@
       "target": "class:src/releases.rs:Found",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3137,7 +3018,7 @@
       "target": "class:src/releases.rs:Release",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3151,7 +3032,7 @@
       "target": "class:src/releases.rs:Repo",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3165,7 +3046,7 @@
       "target": "function:src/releases.rs:Checker::check",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3179,7 +3060,7 @@
       "target": "function:src/releases.rs:Checker::download",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3193,7 +3074,7 @@
       "target": "function:src/releases.rs:Checker::new",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3207,14 +3088,14 @@
       "target": "function:src/releases.rs:Checker::releases",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
       "target": "function:src/releases.rs:newest",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3228,7 +3109,7 @@
       "target": "function:src/releases.rs:repo_of",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3242,7 +3123,7 @@
       "target": "function:src/releases.rs:target",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/releases.rs",
@@ -3256,7 +3137,7 @@
       "target": "class:src/ui.rs:ManagerUi",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
@@ -3270,7 +3151,7 @@
       "target": "class:src/ui.rs:Ui",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
@@ -3278,13 +3159,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/ui.rs",
-      "target": "file:src/manager.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/ui.rs",
@@ -3298,28 +3172,28 @@
       "target": "function:src/ui.rs:ManagerUi::add",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:ManagerUi::answered",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:ManagerUi::ask_to_remove",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:ManagerUi::open",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
@@ -3333,28 +3207,150 @@
       "target": "function:src/ui.rs:ManagerUi::push",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:ManagerUi::update",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:Ui::callback",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/ui.rs",
       "target": "function:src/ui.rs:Ui::closed",
       "type": "contains",
       "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:build-oxp.sh",
+      "type": "references",
+      "direction": "forward",
       "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/files.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/install.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/manager.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/network.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/oxp.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/releases.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/ui.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/manager.rs",
+      "target": "file:src/files.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/manager.rs",
+      "target": "file:src/releases.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/ui.rs",
+      "target": "file:src/manager.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ]
 }
