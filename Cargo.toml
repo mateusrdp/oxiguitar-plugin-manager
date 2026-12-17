@@ -20,9 +20,9 @@ crate-type = ["lib"]
 oxp = []
 
 [dependencies]
-# The SDK, from OxiGuitar's repository at v0.25.0 (plugin interface 3.0,
-# mateusrdp/oxiguitar#358).
-# Nothing of OxiGuitar's is on crates.io.
+# The SDK, from OxiGuitar's repository at the tag of its newest release
+# (the plugin interface manifest.json asks for). Nothing of OxiGuitar's is
+# on crates.io.
 oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
 # Asking GitHub for each plugin's releases and downloading one (MIT OR
 # Apache-2.0), as oxiguitar-ai does: pure Rust but for TLS's cryptography,
