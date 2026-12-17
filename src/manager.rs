@@ -533,7 +533,7 @@ mod tests {
         let expected = if cfg!(target_os = "macos") {
             (user.clone(), Some(portable.join("a.oxp")))
         } else {
-            (portable.clone(), None)
+            (portable, None)
         };
         assert_eq!(update_folder(&copies, "a.b", &user), expected);
         // Beside an AppImage's program, which can't be written: the
