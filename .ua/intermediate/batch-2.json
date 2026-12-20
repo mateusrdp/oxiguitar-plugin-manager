@@ -1,116 +1,250 @@
 {
   "nodes": [
     {
-      "id": "file:CHANGELOG.md",
-      "type": "file",
-      "name": "CHANGELOG.md",
-      "summary": "Unreleased changelog with one entry: added oxiguitar-plugin-manager (the plugin itself).",
-      "tags": ["changelog", "release-notes"],
-      "complexity": 1,
-      "filePath": "CHANGELOG.md"
-    },
-    {
-      "id": "file:CLAUDE.md",
-      "type": "file",
-      "name": "CLAUDE.md",
-      "summary": "Project directives for AI coding agents: architecture overview, development process, testing conventions, GitHub workflow, and file format/output plugin lists.",
-      "tags": ["agent-instructions", "project-guidelines"],
-      "complexity": 2,
-      "filePath": "CLAUDE.md"
-    },
-    {
-      "id": "file:CONTRIBUTING.md",
-      "type": "file",
-      "name": "CONTRIBUTING.md",
-      "summary": "Contribution guidelines: development setup, code style, testing requirements, and submission process.",
-      "tags": ["contributing", "guidelines"],
-      "complexity": 1,
-      "filePath": "CONTRIBUTING.md"
-    },
-    {
-      "id": "file:Cargo.toml",
-      "type": "file",
+      "id": "config:Cargo.toml",
+      "type": "config",
       "name": "Cargo.toml",
-      "summary": "Rust package manifest: name oxiguitar-plugin-manager, edition 2024, version 0.1.0. Dependencies: oxiguitar-plugin (interface 1.15), oxiguitar-plugin-test (dev), semver, sha2, tar, ureq, zip. Features: oxp (enables tar dependency for OxiGuitar plugin archive format). Build dependencies: oxiguitar-plugin/build. Workspace excluded.",
-      "tags": ["cargo", "dependencies", "rust", "package-manifest"],
-      "complexity": 2,
-      "filePath": "Cargo.toml"
+      "filePath": "Cargo.toml",
+      "summary": "The crate manifest: oxiguitar-plugin-manager 0.4.0, edition 2024, rust-version 1.99, publish = false; the SDK and test kit as git dependencies on tag v0.25.0 (plugin interface 3.0), ureq/rustls for GitHub releases, semver, zip, sha2, tar, object and rfd; lints denying unsafe, and a thin-LTO stripped release profile.",
+      "tags": [
+        "cargo",
+        "dependencies",
+        "sdk",
+        "lint",
+        "release-profile"
+      ],
+      "complexity": "moderate"
     },
     {
-      "id": "file:README.md",
-      "type": "file",
+      "id": "config:clippy.toml",
+      "type": "config",
+      "name": "clippy.toml",
+      "filePath": "clippy.toml",
+      "summary": "Clippy policy: msrv 1.99, and unwrap/expect/panic/indexing allowed inside tests.",
+      "tags": [
+        "clippy",
+        "lint",
+        "msrv"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:deny.toml",
+      "type": "config",
+      "name": "deny.toml",
+      "filePath": "deny.toml",
+      "summary": "cargo-deny configuration for CI: the six shipped targets, yanked and advisory bans, and the GPL-3.0-compatible license allow-list.",
+      "tags": [
+        "cargo-deny",
+        "license",
+        "advisory",
+        "ci"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:manifest.json",
+      "type": "config",
+      "name": "manifest.json",
+      "filePath": "manifest.json",
+      "summary": "The plugin manifest OxiGuitar reads: interface 3.0, id oxiguitar.plugin-manager, version 0.4.0, the 'manage' tool, ui/manager.slint as the UI and the ManagerWindow/ConfirmDialog views.",
+      "tags": [
+        "manifest",
+        "plugin-interface",
+        "tools",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "type": "config",
+      "name": "rustfmt.toml",
+      "filePath": "rustfmt.toml",
+      "summary": "Formatting settings: edition 2024, max width 100, field-init shorthand.",
+      "tags": [
+        "rustfmt",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "The Keep a Changelog history of the plugin, 0.1.0 to 0.4.0: the first window version, archive plugin files (#347), updates written where OxiGuitar looks, and the move to plugin interface 2.0 then 3.0 (SDK v0.24.0, v0.25.0).",
+      "tags": [
+        "changelog",
+        "releases",
+        "history",
+        "plugin-interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Standing rules for AI-assisted work in this repository: libraries exactly as published, never commit the corpus, no telemetry or uploads, no AI signatures, the local rustc 1.97 / rust-version 1.99 dance, and the develop/main branch model.",
+      "tags": [
+        "ai-rules",
+        "standing-rules",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to contribute: branch from develop, squash-merge feature branches, keep ci-success green, and sign off with git commit -s (DCO), with the check skipping Claude co-authored commits and Dependabot.",
+      "tags": [
+        "contributing",
+        "dco",
+        "pull-requests"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
       "name": "README.md",
-      "summary": "Project README: overview, build instructions, installation, usage, and links to documentation.",
-      "tags": ["readme", "documentation"],
-      "complexity": 1,
-      "filePath": "README.md"
+      "filePath": "README.md",
+      "summary": "The plugin's front page: what the Plugin Manager does (list every copy with version and newest release, Update, Add…, delete), the network-use '!' marker, where changes take effect, credits and the GPL-3.0-or-later licence.",
+      "tags": [
+        "readme",
+        "overview",
+        "features"
+      ],
+      "complexity": "simple"
     },
     {
       "id": "file:build-oxp.sh",
       "type": "file",
       "name": "build-oxp.sh",
-      "summary": "Build script that compiles the plugin as a .oxp archive: runs cargo build with oxp feature, then packages the library with manifest.json into a tar archive following the OxiGuitar plugin file format.",
-      "tags": ["build-script", "shell", "packaging"],
-      "complexity": 2,
-      "filePath": "build-oxp.sh"
+      "filePath": "build-oxp.sh",
+      "summary": "Builds dist/plugin-manager-VERSION-SYSTEM-ARCH.oxp: cargo rustc --features oxp --crate-type cdylib, then packs an uncompressed ustar tar (manifest.json first, the library as plugin.so/dll/dylib, then ui/ and assets/). On macOS it builds both Rust targets and joins them with lipo; release.yml runs it per system.",
+      "tags": [
+        "build",
+        "packaging",
+        "oxp",
+        "tar",
+        "cdylib"
+      ],
+      "complexity": "moderate"
     },
     {
-      "id": "file:clippy.toml",
-      "type": "file",
-      "name": "clippy.toml",
-      "summary": "Clippy linter configuration: allows small names (single-character identifiers), matches the minimal naming style used throughout the codebase.",
-      "tags": ["clippy", "linting", "configuration"],
-      "complexity": 1,
-      "filePath": "clippy.toml"
-    },
-    {
-      "id": "file:deny.toml",
-      "type": "file",
-      "name": "deny.toml",
-      "summary": "Cargo deny configuration: license checks (GPL-3.0-or-later allowed), bans, advisories, and sources. Ensures all dependencies have acceptable licenses and no known security advisories.",
-      "tags": ["cargo-deny", "licensing", "security"],
-      "complexity": 2,
-      "filePath": "deny.toml"
-    },
-    {
-      "id": "file:manifest.json",
-      "type": "file",
-      "name": "manifest.json",
-      "summary": "OxiGuitar plugin manifest: id oxiguitar.plugin-manager, name Plugin Manager, tool manage, interface version 1.15. Declares homepage as the GitHub repository URL.",
-      "tags": ["manifest", "plugin-metadata", "oxp-format"],
-      "complexity": 1,
-      "filePath": "manifest.json"
-    },
-    {
-      "id": "file:rustfmt.toml",
-      "type": "file",
-      "name": "rustfmt.toml",
-      "summary": "Rust formatter configuration: max_width 100, chain_width 80, single_line_if_else_max_width 80.",
-      "tags": ["rustfmt", "formatting", "configuration"],
-      "complexity": 1,
-      "filePath": "rustfmt.toml"
+      "id": "function:build-oxp.sh:pack",
+      "type": "function",
+      "name": "pack",
+      "filePath": "build-oxp.sh",
+      "summary": "Stages manifest.json, the built library (renamed plugin.<ext>) and the ui/assets folders into a temp dir, then writes the uncompressed ustar tar with COPYFILE_DISABLE so macOS tar adds no ._ files.",
+      "tags": [
+        "packaging",
+        "tar",
+        "staging"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        52
+      ]
     }
   ],
   "edges": [
     {
-      "source": "file:Cargo.toml",
-      "target": "file:manifest.json",
-      "type": "references"
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:ui/manager.slint",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:build-oxp.sh",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
     },
     {
       "source": "file:build-oxp.sh",
-      "target": "file:Cargo.toml",
-      "type": "references"
-    },
-    {
-      "source": "file:README.md",
-      "target": "file:CHANGELOG.md",
-      "type": "references"
-    },
-    {
-      "source": "file:CONTRIBUTING.md",
-      "target": "file:README.md",
-      "type": "references"
+      "target": "function:build-oxp.sh:pack",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
     }
   ]
 }

@@ -1,23 +1,22 @@
 {
-  "scriptCompleted": true,
-  "contentDigest": "4ad7b10cf50a3d0142270f1c959a0b2abcabfec10e9e1d885a65e10de92603ff",
+  "contentDigest": "36a2d06876094553e0d0b1afdbe558203dc97db672e55121521055abff9405f0",
   "files": [
     {
       "path": ".github/dependabot.yml",
       "language": "yaml",
-      "sizeLines": 16,
+      "sizeLines": 23,
       "fileCategory": "config"
     },
     {
       "path": ".github/pull_request_template.md",
       "language": "markdown",
-      "sizeLines": 15,
+      "sizeLines": 14,
       "fileCategory": "docs"
     },
     {
       "path": ".github/workflows/ci.yml",
       "language": "yaml",
-      "sizeLines": 188,
+      "sizeLines": 174,
       "fileCategory": "infra"
     },
     {
@@ -41,7 +40,7 @@
     {
       "path": "CHANGELOG.md",
       "language": "markdown",
-      "sizeLines": 19,
+      "sizeLines": 44,
       "fileCategory": "docs"
     },
     {
@@ -53,7 +52,7 @@
     {
       "path": "CONTRIBUTING.md",
       "language": "markdown",
-      "sizeLines": 42,
+      "sizeLines": 20,
       "fileCategory": "docs"
     },
     {
@@ -113,7 +112,7 @@
     {
       "path": "docs/manual/src/features.md",
       "language": "markdown",
-      "sizeLines": 16,
+      "sizeLines": 17,
       "fileCategory": "docs"
     },
     {
@@ -165,12 +164,6 @@
       "fileCategory": "script"
     },
     {
-      "path": "scripts/check-dco.sh",
-      "language": "shell",
-      "sizeLines": 70,
-      "fileCategory": "script"
-    },
-    {
       "path": "scripts/test-all.py",
       "language": "python",
       "sizeLines": 1393,
@@ -185,13 +178,13 @@
     {
       "path": "src/install.rs",
       "language": "rust",
-      "sizeLines": 303,
+      "sizeLines": 392,
       "fileCategory": "code"
     },
     {
       "path": "src/lib.rs",
       "language": "rust",
-      "sizeLines": 85,
+      "sizeLines": 84,
       "fileCategory": "code"
     },
     {
@@ -243,28 +236,66 @@
       "fileCategory": "code"
     }
   ],
-  "totalFiles": 40,
+  "totalFiles": 39,
   "filteredByIgnore": 0,
   "estimatedComplexity": "moderate",
   "failures": [],
-  "stats": {
-    "filesScanned": 40,
-    "byCategory": {
-      "config": 8,
-      "docs": 14,
-      "infra": 4,
-      "script": 3,
-      "code": 11
-    },
-    "byLanguage": {
-      "yaml": 5,
-      "markdown": 14,
-      "toml": 5,
-      "shell": 3,
-      "json": 2,
-      "python": 1,
-      "rust": 9,
-      "slint": 1
-    }
-  }
+  "importMap": {
+    ".github/dependabot.yml": [],
+    ".github/pull_request_template.md": [],
+    ".github/workflows/ci.yml": [],
+    ".github/workflows/docs.yml": [],
+    ".github/workflows/publish.yml": [],
+    ".github/workflows/release.yml": [],
+    "CHANGELOG.md": [],
+    "CLAUDE.md": [],
+    "CONTRIBUTING.md": [],
+    "Cargo.toml": [],
+    "README.md": [],
+    "build-oxp.sh": [],
+    "clippy.toml": [],
+    "deny.toml": [],
+    "docs/manual/book.toml": [],
+    "docs/manual/src/README.md": [],
+    "docs/manual/src/SUMMARY.md": [],
+    "docs/manual/src/credits.md": [],
+    "docs/manual/src/features.md": [],
+    "docs/manual/src/how-it-works.md": [],
+    "docs/manual/src/install.md": [],
+    "docs/manual/src/requirements.md": [],
+    "docs/manual/src/testing.md": [],
+    "docs/manual/src/use-cases.md": [],
+    "manifest.json": [],
+    "rustfmt.toml": [],
+    "scripts/apt-install.sh": [],
+    "scripts/test-all.py": [],
+    "src/files.rs": [],
+    "src/install.rs": [],
+    "src/lib.rs": [
+      "src/files.rs",
+      "src/install.rs",
+      "src/manager.rs",
+      "src/network.rs",
+      "src/oxp.rs",
+      "src/releases.rs",
+      "src/ui.rs"
+    ],
+    "src/manager.rs": [
+      "src/files.rs",
+      "src/releases.rs"
+    ],
+    "src/network.rs": [],
+    "src/oxp.rs": [],
+    "src/releases.rs": [],
+    "src/ui.rs": [
+      "src/manager.rs"
+    ],
+    "tests/contract.rs": [],
+    "tests/suite.json": [],
+    "ui/manager.slint": []
+  },
+  "name": "oxiguitar-plugin-manager",
+  "description": "No description available",
+  "languages": [],
+  "frameworks": []
 }

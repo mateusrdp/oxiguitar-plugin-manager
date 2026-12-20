@@ -4,6 +4,19 @@ All notable changes to the Plugin Manager. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-20
+
+### Changed
+
+- **The SDK is at OxiGuitar's tag `v0.29.3`**, every crate of it on the same tag. Dependabot no longer proposes these crates: it moved them one at a time, which can't build.
+- the manifest asks for plugin interface 3.3 (from 3.0). The README and the manual's Requirements say OxiGuitar 0.29 or later, without the notes on what older releases of the plugin needed; the Cargo.toml comments no longer tell the SDK's history. Dependencies updated in Cargo.lock.
+- Fewer needless copies: clones the compiler doesn't need, and conversions that only cloned, are gone; the views' Slint file no longer names an old interface version.
+
+### Security
+
+- **serde_json 1.0.157** (RUSTSEC-2026-0649, RUSTSEC-2026-0650): a JSON value from untrusted input could overflow the stack, and a `RawValue` read from a map skipped validation.
+- **serde 1.0.230**: the version we used (serde 1.0.229, with serde_core and serde_derive) was yanked from crates.io.
+
 ## [0.4.0] - 2026-11-29
 
 ### Changed
