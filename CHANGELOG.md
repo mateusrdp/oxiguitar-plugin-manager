@@ -4,6 +4,15 @@ All notable changes to the Plugin Manager. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+The first public, stable release, made for OxiGuitar 1.0. The versions before it were for testers and aren't supported.
+
+### Changed
+
+- Built on OxiGuitar's v1.0.0 SDK.
+- The special message for plugin files that aren't archives is gone.
+
 ## [0.4.1] - 2026-12-20
 
 ### Changed
