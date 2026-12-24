@@ -6,8 +6,8 @@
 //! asked each time the window opens).
 //!
 //! A plugin whose homepage is `https://github.com/OWNER/REPO` is looked up
-//! at `api.github.com/repos/OWNER/REPO/releases`. Pre-releases count, since
-//! every OxiGuitar plugin is one until its 1.0; drafts don't. A release
+//! at `api.github.com/repos/OWNER/REPO/releases`. Pre-releases count, for
+//! plugins that publish them; drafts don't. A release
 //! counts when it has a zip for this system, named as OxiGuitar's plugin
 //! releases name them (`NAME-VERSION-SYSTEM-ARCH.zip`, oxiguitar-packages'
 //! `plugin-release.yml`): `linux-x86_64`, `linux-aarch64`,

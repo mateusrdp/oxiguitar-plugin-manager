@@ -14,7 +14,7 @@ It is a strong hint, not a proof. A plugin could find those functions while it r
 
 ## Asking for the newest releases
 
-For each plugin whose homepage is `https://github.com/OWNER/REPO`, the plugin asks GitHub's API for that repository's releases (`src/releases.rs`), all at once, off OxiGuitar's threads, each time the window opens, and sets the list again as answers come. Drafts are skipped; pre-releases count, since OxiGuitar's plugins are pre-releases until their 1.0. A release counts when it has a zip for this system, named as OxiGuitar's plugin releases are (`NAME-VERSION-linux-x86_64.zip`, `-linux-aarch64`, `-windows-x86_64`, `-windows-arm64`, `-macos-universal`); its version comes from its tag.
+For each plugin whose homepage is `https://github.com/OWNER/REPO`, the plugin asks GitHub's API for that repository's releases (`src/releases.rs`), all at once, off OxiGuitar's threads, each time the window opens, and sets the list again as answers come. Drafts are skipped; pre-releases count, for plugins that publish them. A release counts when it has a zip for this system, named as OxiGuitar's plugin releases are (`NAME-VERSION-linux-x86_64.zip`, `-linux-aarch64`, `-windows-x86_64`, `-windows-arm64`, `-macos-universal`); its version comes from its tag.
 
 GitHub answers 60 questions an hour from one address without signing in. The plugin keeps each answer's ETag for the session and sends it with the next question: when nothing changed GitHub answers "not modified", which doesn't count.
 

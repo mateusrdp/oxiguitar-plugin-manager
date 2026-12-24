@@ -9,8 +9,6 @@
 
 use std::io::Read;
 
-use object::FileKind;
-
 /// A plugin file's manifest and library.
 #[derive(Debug)]
 pub struct Parts<'a> {
@@ -25,13 +23,7 @@ const LIBRARIES: [&str; 3] = ["plugin.so", "plugin.dll", "plugin.dylib"];
 
 /// The manifest and the library of the plugin file in `data`.
 pub fn parts(data: &[u8]) -> Result<Parts<'_>, String> {
-    let not = || -> String {
-        if FileKind::parse(data).is_ok() {
-            "it is a plugin file of the format before OxiGuitar 0.23 (the library alone)".into()
-        } else {
-            "it isn't an OxiGuitar plugin".into()
-        }
-    };
+    let not = || "it isn't an OxiGuitar plugin".to_owned();
     let mut archive = tar::Archive::new(std::io::Cursor::new(data));
     let mut entries = archive.entries().map_err(|_| not())?;
     let mut member = |want: &dyn Fn(&str) -> bool| -> Result<&[u8], String> {
@@ -103,11 +95,5 @@ pub(crate) mod tests {
         let mut cut = archive(&[("manifest.json", b"{}"), ("plugin.so", &[1u8; 3000])]);
         cut.truncate(2000);
         assert!(parts(&cut).unwrap_err().contains("cut short"));
-    }
-
-    #[test]
-    fn a_bare_library_is_the_old_format() {
-        let me = std::fs::read(std::env::current_exe().unwrap()).unwrap();
-        assert!(parts(&me).unwrap_err().contains("before OxiGuitar 0.23"));
     }
 }

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- OxiGuitar 0.29 or later (plugin interface 3.3), which shows plugins' own UI in Slint from them. See [the OxiGuitar manual](https://mateusrdp.github.io/oxiguitar/).
+- OxiGuitar 1.0 or later, which shows plugins' own UI in Slint from them. See [the OxiGuitar manual](https://mateusrdp.github.io/oxiguitar/).
 - Windows, macOS or Linux.
 - A connection to github.com, for the newest releases and updates. Listing, installing and deleting work without one. OxiGuitar's Flatpak has no network unless you allow it ([How to use it](use-cases.md#when-it-cant-check)).
 
