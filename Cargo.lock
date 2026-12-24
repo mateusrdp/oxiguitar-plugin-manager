@@ -886,7 +886,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-plugin-manager"
-version = "0.4.1"
+version = "1.0.0"
 dependencies = [
  "object",
  "oxiguitar-host",
