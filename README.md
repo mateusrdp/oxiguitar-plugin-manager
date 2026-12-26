@@ -32,6 +32,10 @@ The window is a Slint file OxiGuitar shows with its own widgets and style
 (its file packed in the plugin's `.oxp`); the
 plugin draws nothing itself.
 
+## Install
+
+The [manual's install page](https://mateusrdp.github.io/oxiguitar-plugin-manager/install.html) says how to install it on each system. On macOS, Homebrew installs it too, from [our tap](https://github.com/mateusrdp/homebrew-oxiguitar): `brew install --cask oxiguitar-plugin-manager`.
+
 ## Manual
 
 The [manual](https://mateusrdp.github.io/oxiguitar-plugin-manager/) says how
